@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #181a22;
+  --color-ink-2: #1e2029;
+  --color-ink-3: #262935;
+  --color-line: #2e3240;
+  --color-lime: #b6f542;
+  --font-display: var(--font-goldman);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+}
+
+html { color-scheme: dark; }
+body { @apply bg-ink text-white font-sans antialiased; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-ink-2; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-ink px-3 py-2 text-sm text-white
+      placeholder:text-white/30 focus:border-lime/60 focus:outline-none;
+  }
+  .label { @apply mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-white/50; }
+  .eyebrow { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-white/40; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-lime px-4 py-2 text-sm font-semibold text-ink
+      transition hover:bg-lime/85 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-2 text-sm text-white/80
+      transition hover:border-white/30 hover:text-white disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-500/40 px-4 py-2 text-sm text-red-300
+      transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .link { @apply text-lime underline-offset-4 hover:underline; }
+  .tab { @apply border-b-2 border-transparent px-1 pb-3 text-sm text-white/50 transition hover:text-white; }
+  .tab-active { @apply border-lime text-white; }
+}
