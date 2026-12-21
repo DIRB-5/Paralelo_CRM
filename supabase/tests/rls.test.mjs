@@ -4,9 +4,10 @@ import fs from 'fs';
 const db = new PGlite();
 const sql = fs.readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8')
   .replace('create extension if not exists "pgcrypto";', '');
+const grants = fs.readFileSync(new URL('../migrations/0002_grants.sql', import.meta.url), 'utf8');
 
 await db.exec(`
-  create role authenticated; create role anon;
+  create role authenticated; create role anon; create role service_role;
   create schema auth;
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}');
   create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
@@ -16,9 +17,10 @@ await db.exec(`
   alter table storage.objects enable row level security;
 `);
 await db.exec(sql);
+await db.exec(grants);
+// En Supabase estos permisos de auth y storage ya vienen dados.
 await db.exec(`
-  grant usage on schema public, auth, storage to authenticated;
-  grant all on all tables in schema public to authenticated;
+  grant usage on schema auth, storage to authenticated;
   grant all on storage.objects to authenticated;
 `);
 console.log('✓ Migración aplicada');

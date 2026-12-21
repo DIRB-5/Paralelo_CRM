@@ -41,7 +41,7 @@ Promedio de las fases del proyecto. Cada fase vale: **100%** si está completada
 ### 1. Supabase
 
 1. Crea un proyecto en [supabase.com](https://supabase.com).
-2. **SQL Editor** → pega y ejecuta completo `supabase/migrations/0001_init.sql`.
+2. **SQL Editor** → pega y ejecuta completo `supabase/migrations/0001_init.sql`, y después `supabase/migrations/0002_grants.sql` (permisos de tabla; sin él la app recibe "permission denied").
 3. **Authentication → Sign In / Providers → Email:** desactiva *Allow new users to sign up*. Solo se entra por invitación.
 4. **Authentication → URL Configuration:**
    - *Site URL:* la URL de la app (ej. `https://hub.studioparalelo.com.mx`, o `http://localhost:3000` en local).
